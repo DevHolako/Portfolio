@@ -1,0 +1,12 @@
+/* TEAM */
+Developer: Marouane Rguibi (holako)
+Contact: marouane [at] holako.dev
+GitHub: DevHolako
+From: Marrakech, Morocco
+
+/* SITE */
+Language: English
+Standards: HTML, CSS, TypeScript
+Components: htmx, JetBrains Mono
+Software: Bun
+Hosting: Vercel

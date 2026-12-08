@@ -32,13 +32,23 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "holako.dev",
+  "url": "{{site}}/",
+  "inLanguage": "en",
+  "author": { "@id": "{{site}}/#me" }
+}
+</script>
 </head>
-<body hx-boost="true" hx-ext="head-support">
+<body hx-boost="true" hx-ext="head-support, preload" preload="mouseover">
 <!-- include:top -->
   <main id="main" class="content" tabindex="-1">
 
     <section id="about" aria-labelledby="about-h">
-      <h2 id="about-h" class="cmd">whoami</h2>
+      <h2 id="about-h" class="cmd"><span aria-hidden="true">whoami</span><span class="sr-only">About</span></h2>
       <p class="lead">I build Laravel and TypeScript products, and the automation that keeps them running.<span class="cursor" aria-hidden="true"></span></p>
       <div>
         <p class="prose">R&amp;D and automation developer at Weshore Agency in Marrakech. Before that I spent three years at Integral Progress Technology, first on the back end, then building a modular ERP in Laravel and React. I'm also studying software engineering at Groupe ISGA, specialising in AI and Big Data.</p>
@@ -47,7 +57,7 @@
     </section>
 
     <section id="now" aria-labelledby="now-h">
-      <h2 id="now-h" class="cmd">cat now.txt</h2>
+      <h2 id="now-h" class="cmd"><span aria-hidden="true">cat now.txt</span><span class="sr-only">Now</span></h2>
       <article class="card" aria-labelledby="now-wc">
         <h3 id="now-wc">We Créatif <span class="muted">· internal tool @ Weshore Agency</span></h3>
         <p class="prose">An internal AI web architect I build as part of Weshore's R&amp;D and automation team. AI agents turn a client brief into a site plan with design tokens, generate the pages and check quality and SEO; the agency's designers then edit the result together in a shared studio.</p>
@@ -61,7 +71,7 @@
     </section>
 
     <section id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h" class="cmd">ls projects/</h2>
+      <h2 id="projects-h" class="cmd"><span aria-hidden="true">ls projects/</span><span class="sr-only">Projects</span></h2>
       <ul class="grid">
         <li>
           <h3><a href="https://github.com/DevHolako/KokoLink-Linux">kokolink-linux</a></h3>
@@ -93,7 +103,7 @@
     </section>
 
     <section id="path" aria-labelledby="path-h">
-      <h2 id="path-h" class="cmd">ls -l path/</h2>
+      <h2 id="path-h" class="cmd"><span aria-hidden="true">ls -l path/</span><span class="sr-only">Career and education</span></h2>
       <h3 class="mono muted">work</h3>
       <ol class="log">
         <li>
@@ -131,7 +141,7 @@
     </section>
 
     <section id="stack" aria-labelledby="stack-h">
-      <h2 id="stack-h" class="cmd">cat stack.txt</h2>
+      <h2 id="stack-h" class="cmd"><span aria-hidden="true">cat stack.txt</span><span class="sr-only">Stack</span></h2>
       <dl class="stack">
         <dt>languages</dt><dd>PHP, TypeScript, JavaScript, Python, Go, Bash</dd>
         <dt>web</dt><dd>Laravel, Inertia, React, htmx, Tailwind</dd>
@@ -142,7 +152,7 @@
     </section>
 
     <section id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h" class="cmd">mail holako</h2>
+      <h2 id="contact-h" class="cmd"><span aria-hidden="true">mail holako</span><span class="sr-only">Contact</span></h2>
       <p class="mail"><a href="mailto:marouane@holako.dev">marouane@holako.dev</a></p>
       <ul class="links" role="list">
         <li><a href="https://github.com/DevHolako" rel="me">github</a></li>

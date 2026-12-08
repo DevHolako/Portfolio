@@ -20,7 +20,16 @@ bun scripts/contrast.ts   # WCAG AA check for both themes
 - `scripts/og.html` — source of `public/og.png`. To regenerate it:
   `google-chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png "file://$PWD/scripts/og.html"`
 
-Every page is complete HTML. htmx (`hx-boost` + `head-support`) only makes navigation smoother, so the site works without JavaScript and crawlers see all the content.
+## What the build generates
+
+- `sitemap.xml`, `robots.txt`
+- `llms.txt` (from `src/llms.txt`, see llmstxt.org), a Markdown copy of every page at its URL + `.md` (for example `/index.html.md`), and `llms-full.txt` with the whole site in one file
+- `.well-known/security.txt` with an expiry one year after each build
+- static extras from `public/`: `humans.txt`, `manifest.webmanifest`, icons (`icon.svg`, PNGs, `favicon.ico`), `og.png`
+
+The inline theme script in `src/partials/head.html` is allowed by hash in the Content-Security-Policy in `vercel.json`. If you change that script, the build stops and prints the new hash to paste there.
+
+Every page is complete HTML. htmx (`hx-boost` + `head-support` + `preload` on hover) only makes navigation smoother, so the site works without JavaScript and crawlers see all the content.
 
 ## Deploying
 

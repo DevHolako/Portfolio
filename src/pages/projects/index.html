@@ -20,12 +20,12 @@
 }
 </script>
 </head>
-<body hx-boost="true" hx-ext="head-support">
+<body hx-boost="true" hx-ext="head-support, preload" preload="mouseover">
 <!-- include:top -->
   <main id="main" class="content" tabindex="-1">
 
     <section aria-labelledby="projects-h">
-      <p class="cmd">ls -l projects/</p>
+      <p class="cmd" aria-hidden="true">ls -l projects/</p>
       <h1 id="projects-h" class="lead">Projects</h1>
       <p class="prose">What I'm building at work and on my own time. Most of it is public on GitHub; the source links are below each entry.</p>
     </section>
