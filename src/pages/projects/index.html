@@ -1,0 +1,118 @@
+<!--@ {"page":"projects","path":"/projects/","nameTag":"p","ogType":"website","robots":"index, follow","title":"Projects — Marouane Rguibi (holako)","description":"What Marouane Rguibi is building: We Créatif, Synchro, KokoLink-Linux, kcal-log, Pause, WP Full Reset and a Go desktop pet. Stack, features and source links."} -->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- include:head -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects",
+  "url": "{{site}}/projects/",
+  "author": { "@id": "{{site}}/#me" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{site}}/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "{{site}}/projects/" }
+    ]
+  }
+}
+</script>
+</head>
+<body hx-boost="true" hx-ext="head-support">
+<!-- include:top -->
+  <main id="main" class="content" tabindex="-1">
+
+    <section aria-labelledby="projects-h">
+      <p class="cmd">ls -l projects/</p>
+      <h1 id="projects-h" class="lead">Projects</h1>
+      <p class="prose">What I'm building at work and on my own time. Most of it is public on GitHub; the source links are below each entry.</p>
+    </section>
+
+    <article class="entry" aria-labelledby="p-wc">
+      <h2 id="p-wc">We Créatif</h2>
+      <p class="tags">internal tool · Weshore Agency, R&amp;D and automation team · 2026 – now</p>
+      <p class="prose">An internal AI web architect for the agency's web team. A client brief goes in; a team of AI agents plans the site, generates its pages and checks them, and the team edits the result together in a shared studio.</p>
+      <ul>
+        <li>Brief filled from free text, such as a client's email or a Salesforce record, by an AI agent</li>
+        <li>Agents for brief analysis, sitemap and design tokens, page generation, and a quality and SEO check</li>
+        <li>The client's media imported from Google Drive and the web while the site plan is generated</li>
+        <li>Shared studio with a write lock, so two people never overwrite each other</li>
+      </ul>
+      <p class="tags">laravel · php 8.5 · react · typescript · inertia · docker · 1,900+ commits</p>
+    </article>
+
+    <article class="entry" aria-labelledby="p-sy">
+      <h2 id="p-sy">Synchro</h2>
+      <p class="tags">for Groupe ISGA · 2026</p>
+      <p class="prose">Timetable scheduling and exam logistics for a multi-campus school, covering both weekday programmes and evening and weekend programmes for working students.</p>
+      <ul>
+        <li>Campuses, buildings, rooms and course sessions per student group</li>
+        <li>Exam periods for regular sessions and resits</li>
+        <li>Grade entry with locking, and generated official grade reports</li>
+      </ul>
+      <p class="tags">laravel 13 · inertia · react · typescript · docker</p>
+      <p class="links"><a href="https://github.com/DevHolako/synchro">source</a></p>
+    </article>
+
+    <article class="entry" aria-labelledby="p-kk">
+      <h2 id="p-kk">KokoLink-Linux</h2>
+      <p class="tags">public repo · 2026</p>
+      <p class="prose">System-wide offline text-to-speech for Linux. It runs the Kokoro-82M model as a local daemon and plugs it into speech-dispatcher, so any reader app (Foliate, Okular, the GNOME screen reader) speaks with Kokoro.</p>
+      <ul>
+        <li>PyQt control panel in the system tray to switch models and voices</li>
+        <li>Search and install new model weights from Hugging Face inside the app</li>
+        <li>Voice blender: mix two voices at any ratio and save the result as a new voice</li>
+        <li>Falls back to a local voice when an app asks for one that isn't installed</li>
+      </ul>
+      <p class="tags">python · pyqt · pytorch · speech-dispatcher · systemd</p>
+      <p class="links"><a href="https://github.com/DevHolako/KokoLink-Linux">source</a></p>
+    </article>
+
+    <article class="entry" aria-labelledby="p-kc">
+      <h2 id="p-kc">kcal-log</h2>
+      <p class="tags">public repo · 2026</p>
+      <p class="prose">An open-source calorie and nutrition tracker, as an alternative to the closed apps. The web app, the mobile app and a shared nutrition package live in one monorepo.</p>
+      <p class="tags">laravel 13 · inertia · react · expo · react native · pnpm</p>
+      <p class="links"><a href="https://github.com/DevHolako/kcal-log">source</a></p>
+    </article>
+
+    <article class="entry" aria-labelledby="p-pa">
+      <h2 id="p-pa">Pause</h2>
+      <p class="tags">public repo · 2026</p>
+      <p class="prose">A Windows desktop app that tracks the workday and makes you take breaks. The break screen covers every monitor, on top of every app, which a browser extension can't do.</p>
+      <ul>
+        <li>Break budget for the day, with prayer times from the Aladhan API</li>
+        <li>Local history in SQLite</li>
+        <li>Auto-updates from GitHub Releases, with the changelog shown before restart</li>
+      </ul>
+      <p class="tags">electron · typescript · sqlite</p>
+      <p class="links"><a href="https://github.com/DevHolako/pause-desktop">source</a></p>
+    </article>
+
+    <article class="entry" aria-labelledby="p-wp">
+      <h2 id="p-wp">WP Full Reset</h2>
+      <p class="tags">public repo · 2026</p>
+      <p class="prose">A WordPress developer tool for resetting a site without starting over by hand.</p>
+      <ul>
+        <li>Full reset that keeps the plugins, themes and admin account you pick</li>
+        <li>Database-only and options-only resets</li>
+        <li>One-click SQL snapshots with a streaming restore that avoids MySQL packet limits</li>
+      </ul>
+      <p class="tags">php · wordpress</p>
+      <p class="links"><a href="https://github.com/DevHolako/WP-Full-Reset">source</a></p>
+    </article>
+
+    <article class="entry" aria-labelledby="p-dp">
+      <h2 id="p-dp">Dragon Pet</h2>
+      <p class="tags">side project · 2026</p>
+      <p class="prose">A desktop pet for Windows, written in Go against the raw Win32 API. A small dragon walks along the taskbar, flies up to land on open windows, hops between them and lives in the system tray.</p>
+      <p class="tags">go · win32</p>
+    </article>
+
+    <p class="mono"><a href="/">cd ~</a> <span class="muted">— back to the start</span></p>
+  </main>
+<!-- include:bottom -->
+</body>
+</html>

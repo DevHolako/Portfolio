@@ -1,0 +1,157 @@
+<!--@ {"page":"home","path":"/","nameTag":"h1","ogType":"profile","robots":"index, follow","title":"Marouane Rguibi (holako) — developer in Marrakech","description":"Marouane Rguibi, R&D and automation developer at Weshore Agency in Marrakech. Laravel, TypeScript, Python and Linux tooling. Projects, career and contact."} -->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- include:head -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{site}}/",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "{{site}}/#me",
+    "name": "Marouane Rguibi",
+    "alternateName": ["Marouane R'guibi", "holako"],
+    "url": "{{site}}/",
+    "image": "{{site}}/img/marouane.webp",
+    "email": "mailto:marouane@holako.dev",
+    "jobTitle": "R&D and Automation Developer",
+    "worksFor": { "@type": "Organization", "name": "Weshore Agency" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Marrakech", "addressCountry": "MA" },
+    "alumniOf": [
+      { "@type": "EducationalOrganization", "name": "Institut Spécialisé de Technologie Appliquée NTIC" },
+      { "@type": "EducationalOrganization", "name": "Institut Spécialisé Industriel de Marrakech (ISIM)" }
+    ],
+    "knowsAbout": ["Laravel", "PHP", "TypeScript", "React", "Python", "Go", "Docker", "Kubernetes", "CI/CD", "Automation", "Linux"],
+    "sameAs": [
+      "https://github.com/DevHolako",
+      "https://www.linkedin.com/in/marouane-rguibi",
+      "https://twitter.com/HolakoNoob"
+    ]
+  }
+}
+</script>
+</head>
+<body hx-boost="true" hx-ext="head-support">
+<!-- include:top -->
+  <main id="main" class="content" tabindex="-1">
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h" class="cmd">whoami</h2>
+      <p class="lead">I build Laravel and TypeScript products, and the automation that keeps them running.<span class="cursor" aria-hidden="true"></span></p>
+      <div>
+        <p class="prose">R&amp;D and automation developer at Weshore Agency in Marrakech. Before that I spent three years at Integral Progress Technology, first on the back end, then building a modular ERP in Laravel and React. I'm also studying software engineering at Groupe ISGA, specialising in AI and Big Data.</p>
+        <p class="prose">Off the clock I write small tools for my own Linux setup: offline text-to-speech, a break timer, and a dragon that walks across my windows.</p>
+      </div>
+    </section>
+
+    <section id="now" aria-labelledby="now-h">
+      <h2 id="now-h" class="cmd">cat now.txt</h2>
+      <article class="card" aria-labelledby="now-wc">
+        <h3 id="now-wc">We Créatif <span class="muted">· internal tool @ Weshore Agency</span></h3>
+        <p class="prose">An internal AI web architect I build as part of Weshore's R&amp;D and automation team. AI agents turn a client brief into a site plan with design tokens, generate the pages and check quality and SEO; the agency's designers then edit the result together in a shared studio.</p>
+        <p class="tags">laravel · php 8.5 · react · typescript · inertia · docker — 1,900+ commits</p>
+      </article>
+      <article class="card" aria-labelledby="now-sy">
+        <h3 id="now-sy"><a href="https://github.com/DevHolako/synchro">Synchro</a> <span class="muted">for Groupe ISGA</span></h3>
+        <p class="prose">Timetable scheduling and exam logistics for a multi-campus school: rooms, course sessions, exam periods, grades and official grade reports.</p>
+        <p class="tags">laravel 13 · inertia · react · typescript · docker</p>
+      </article>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h" class="cmd">ls projects/</h2>
+      <ul class="grid">
+        <li>
+          <h3><a href="https://github.com/DevHolako/KokoLink-Linux">kokolink-linux</a></h3>
+          <p>System-wide offline text-to-speech for Linux, built on the Kokoro-82M model, with a tray app and voice blending.</p>
+          <p class="tags">python · pyqt · speech-dispatcher</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/DevHolako/kcal-log">kcal-log</a></h3>
+          <p>A calorie and nutrition tracker, with a web app and a mobile app in one monorepo.</p>
+          <p class="tags">laravel · react · expo · pnpm</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/DevHolako/pause-desktop">pause</a></h3>
+          <p>A desktop break timer: workday tracking, prayer times, local history and auto-updates from GitHub Releases.</p>
+          <p class="tags">electron · typescript · sqlite</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/DevHolako/WP-Full-Reset">wp-full-reset</a></h3>
+          <p>A WordPress reset and snapshot plugin that keeps the plugins, themes and admin account you choose.</p>
+          <p class="tags">php · wordpress</p>
+        </li>
+        <li>
+          <h3>dragon-pet</h3>
+          <p>A Windows desktop pet. A small dragon walks along the taskbar, hops onto open windows and lives in the tray.</p>
+          <p class="tags">go · win32</p>
+        </li>
+      </ul>
+      <p class="mono"><a href="/projects/">ls -l projects/</a> <span class="muted">— longer write-ups</span></p>
+    </section>
+
+    <section id="path" aria-labelledby="path-h">
+      <h2 id="path-h" class="cmd">ls -l path/</h2>
+      <h3 class="mono muted">work</h3>
+      <ol class="log">
+        <li>
+          <span class="when">Aug 2026 – now</span>
+          <div class="what"><strong>R&amp;D and Automation Developer</strong> · Weshore Agency
+            <p>Automation (RPA, web scraping, API integrations, CI/CD pipelines), fine-tuning open-source models, and reproducible environments with Docker, Conda and Kubernetes.</p></div>
+        </li>
+        <li>
+          <span class="when">Feb 2025 – Jul 2026</span>
+          <div class="what"><strong>Full-Stack Developer</strong> · Integral Progress Technology
+            <p>Built a modular ERP in Laravel and React: sales, purchasing, POS, CRM, finance, HR, logistics, production, projects, quality, workflows and document management. Set up CI/CD and coordinated the team.</p></div>
+        </li>
+        <li>
+          <span class="when">Aug 2023 – Feb 2025</span>
+          <div class="what"><strong>Back-End Developer</strong> · Integral Progress Technology
+            <p>Laravel and server-side programming.</p></div>
+        </li>
+      </ol>
+      <h3 class="mono muted">education</h3>
+      <ol class="log">
+        <li>
+          <span class="when">Oct 2025 – now</span>
+          <div class="what"><strong>Engineering degree, software engineering</strong> · Groupe ISGA
+            <p>Specialising in AI and Big Data.</p></div>
+        </li>
+        <li>
+          <span class="when">Sep 2021 – Jul 2023</span>
+          <div class="what"><strong>Specialised technician, digital development</strong> · Institut Spécialisé de Technologie Appliquée NTIC</div>
+        </li>
+        <li>
+          <span class="when">Sep 2019 – Jul 2021</span>
+          <div class="what"><strong>Technician diploma, computer science</strong> · ISIM Marrakech</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h" class="cmd">cat stack.txt</h2>
+      <dl class="stack">
+        <dt>languages</dt><dd>PHP, TypeScript, JavaScript, Python, Go, Bash</dd>
+        <dt>web</dt><dd>Laravel, Inertia, React, htmx, Tailwind</dd>
+        <dt>ops</dt><dd>Docker, Kubernetes, CI/CD, Linux</dd>
+        <dt>ai</dt><dd>Fine-tuning open-source models, Hugging Face, Conda</dd>
+        <dt>desktop</dt><dd>Electron, PyQt, Win32</dd>
+      </dl>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="cmd">mail holako</h2>
+      <p class="mail"><a href="mailto:marouane@holako.dev">marouane@holako.dev</a></p>
+      <ul class="links" role="list">
+        <li><a href="https://github.com/DevHolako" rel="me">github</a></li>
+        <li><a href="https://www.linkedin.com/in/marouane-rguibi" rel="me">linkedin</a></li>
+        <li><a href="https://twitter.com/HolakoNoob" rel="me">x / twitter</a></li>
+      </ul>
+    </section>
+
+  </main>
+<!-- include:bottom -->
+</body>
+</html>
