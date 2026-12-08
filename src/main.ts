@@ -134,25 +134,6 @@ function init(): void {
     window.htmx.config.scrollIntoViewOnBoost = true;
   }
 
-  // Analytics never competes with the page: load it once the page is idle.
-  function loadAnalytics(): void {
-    const script = document.createElement("script");
-    script.src = "https://pl.holako.dev/js/script.js";
-    script.dataset.domain = "holako.dev";
-    script.defer = true;
-    document.head.append(script);
-  }
-
-  function whenIdle(fn: () => void): void {
-    if ("requestIdleCallback" in window) window.requestIdleCallback(fn, { timeout: 4000 });
-    else setTimeout(fn, 1500);
-  }
-
-  if (location.hostname.endsWith("holako.dev")) {
-    if (document.readyState === "complete") whenIdle(loadAnalytics);
-    else window.addEventListener("load", () => whenIdle(loadAnalytics), { once: true });
-  }
-
   configureHtmx();
   labelToggles();
   watchSections();
