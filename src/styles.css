@@ -1,6 +1,14 @@
 /* holako.dev — man page meets paper terminal.
    Light = paper (C), dark = amber phosphor (A). */
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-wght.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f4f1ea;
   --surface: #faf8f3;
@@ -11,7 +19,7 @@
   --rule: #d6d0c2;
   --dash: #8a867b;
   --focus: #1d4ed8;
-  --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
