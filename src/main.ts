@@ -76,12 +76,55 @@ function init(): void {
     section?.scrollIntoView({ block: "start" });
   }
 
+  // On the home page, mark the menu link of the section being read.
+  let spy: IntersectionObserver | undefined;
+  function watchSections(): void {
+    spy?.disconnect();
+    if (location.pathname !== "/") return;
+    const links = new Map<string, HTMLAnchorElement>();
+    for (const a of document.querySelectorAll<HTMLAnchorElement>(".topnav a")) {
+      const id = a.hash ? a.hash.slice(1) : a.pathname.replace(/\//g, "");
+      if (id) links.set(id, a);
+    }
+    spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links.values()) a.removeAttribute("aria-current");
+          links.get(entry.target.id)?.setAttribute("aria-current", "location");
+        }
+      },
+      { rootMargin: "-30% 0px -65% 0px" },
+    );
+    for (const id of links.keys()) {
+      const section = document.getElementById(id);
+      if (section) spy.observe(section);
+    }
+  }
+
+  // The last section can't scroll up to the trigger line: mark it at the bottom.
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (location.pathname !== "/") return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (!atBottom) return;
+      const items = document.querySelectorAll<HTMLAnchorElement>(".topnav a");
+      const last = items[items.length - 1];
+      if (!last) return;
+      for (const a of items) a.removeAttribute("aria-current");
+      last.setAttribute("aria-current", "location");
+    },
+    { passive: true },
+  );
+
   // After a boosted page swap, move focus to the new page's heading so
   // screen readers announce the change, and honour a #hash in the URL.
   document.addEventListener("htmx:afterSettle", (event) => {
     const detail = (event as CustomEvent<{ boosted?: boolean }>).detail;
     if (!detail.boosted) return;
     labelToggles();
+    watchSections();
     focusTarget(location.hash);
   });
 
@@ -112,6 +155,7 @@ function init(): void {
 
   configureHtmx();
   labelToggles();
+  watchSections();
 }
 
 export {};
