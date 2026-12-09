@@ -16,6 +16,7 @@ bun scripts/contrast.ts   # WCAG AA check for both themes
 - `src/partials/` — `head`, `top` (header strip and sidebar) and `bottom`, pulled in with `<!-- include:name -->`.
 - `src/styles.css` — light theme (paper) and dark theme (amber). It follows the system setting until the toggle is used. The build inlines it into every page.
 - `src/main.ts` — theme toggle, focus after htmx navigation, and same-page anchors.
+- `src/shader.ts` + `src/shader-variants.ts` — optional WebGPU background. Each visit picks one of ten WGSL variants at random (add `?bg=<name>` to force one, e.g. `?bg=contours`). Without WebGPU nothing is added.
 - `public/` — copied as is (images, favicon, `og.png`).
 - `scripts/og.html` — source of `public/og.png`. To regenerate it:
   `google-chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png "file://$PWD/scripts/og.html"`

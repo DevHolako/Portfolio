@@ -11,9 +11,14 @@
         <li><a href="/#contact">contact</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-      <span data-when="light" aria-hidden="true">[ ]</span><span data-when="dark" aria-hidden="true">[x]</span> dark mode
-    </button>
+    <div class="toggles">
+      <button class="theme-toggle" type="button" data-motion-toggle aria-pressed="true">
+        <span data-on aria-hidden="true">[x]</span><span data-off aria-hidden="true">[ ]</span> animation
+      </button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span data-when="light" aria-hidden="true">[ ]</span><span data-when="dark" aria-hidden="true">[x]</span> dark mode
+      </button>
+    </div>
   </div>
 </header>
 <div class="shell">

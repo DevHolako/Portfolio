@@ -1,5 +1,7 @@
 // Progressive enhancement only: every page is complete HTML without this file.
 
+import { startShader } from "./shader.ts";
+
 type Theme = "light" | "dark";
 
 interface HtmxLike {
@@ -22,6 +24,15 @@ if (!window.holakoReady) {
 function init(): void {
   const root = document.documentElement;
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Animation is on unless the visitor turned it off, or their system asks
+  // for reduced motion and they haven't turned it back on here.
+  function motionOn(): boolean {
+    const set = root.dataset.motion;
+    if (set === "on" || set === "off") return set === "on";
+    return !reducedQuery.matches;
+  }
 
   function currentTheme(): Theme {
     const set = root.dataset.theme;
@@ -34,6 +45,21 @@ function init(): void {
     for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
       btn.setAttribute("aria-pressed", dark);
     }
+    const moving = String(motionOn());
+    for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-motion-toggle]")) {
+      btn.setAttribute("aria-pressed", moving);
+    }
+  }
+
+  function setMotion(on: boolean): void {
+    root.dataset.motion = on ? "on" : "off";
+    try {
+      localStorage.setItem("motion", root.dataset.motion);
+    } catch {
+      // Private mode: the choice lasts for this page only.
+    }
+    labelToggles();
+    configureHtmx();
   }
 
   function setTheme(theme: Theme): void {
@@ -50,10 +76,16 @@ function init(): void {
     const target = event.target as Element | null;
     if (target?.closest("[data-theme-toggle]")) {
       setTheme(currentTheme() === "dark" ? "light" : "dark");
+    } else if (target?.closest("[data-motion-toggle]")) {
+      setMotion(!motionOn());
     }
   });
 
   darkQuery.addEventListener("change", labelToggles);
+  reducedQuery.addEventListener("change", () => {
+    labelToggles();
+    configureHtmx();
+  });
 
   // Same-page anchors like "/#now" when already on "/": scroll, don't refetch.
   document.addEventListener("htmx:confirm", (event) => {
@@ -130,13 +162,14 @@ function init(): void {
 
   function configureHtmx(): void {
     if (!window.htmx) return;
-    window.htmx.config.globalViewTransitions = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.htmx.config.globalViewTransitions = motionOn() && "startViewTransition" in document;
     window.htmx.config.scrollIntoViewOnBoost = true;
   }
 
   configureHtmx();
   labelToggles();
   watchSections();
+  void startShader(motionOn);
 }
 
 export {};

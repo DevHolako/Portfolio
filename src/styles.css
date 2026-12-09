@@ -56,8 +56,31 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-/* Smooth page changes even without JavaScript (cross-document view transitions). */
+/* Page changes use the View Transitions API: cross-document without
+   JavaScript, htmx's startViewTransition with it. The top bar, sidebar and
+   background stay put; only the page content moves. */
 @view-transition { navigation: auto; }
+header.strip { view-transition-name: topbar; }
+.side { view-transition-name: sidebar; }
+.content { view-transition-name: page; }
+.bg-shader { view-transition-name: backdrop; }
+::view-transition-group(page) { animation-duration: 380ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(page) { animation: 160ms ease-in both page-out; }
+::view-transition-new(page) { animation: 380ms cubic-bezier(.2, .7, .2, 1) 80ms both page-in; }
+::view-transition-old(backdrop) { animation: none; opacity: 0; }
+::view-transition-new(backdrop) { animation: none; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Smooth scrolling for in-page links. */
+html { scroll-behavior: smooth; }
+
+/* The animation toggle (data-motion="off") stops all of it. */
+:root[data-motion="off"] { scroll-behavior: auto; }
+:root[data-motion="off"] .cursor { animation: none; }
+:root[data-motion="off"]::view-transition-group(*),
+:root[data-motion="off"]::view-transition-old(*),
+:root[data-motion="off"]::view-transition-new(*) { animation: none !important; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -93,6 +116,13 @@ p, ul, ol, dl, dd { margin: 0; }
 }
 .skip:focus { top: 1rem; }
 
+/* WebGPU dither field (src/shader.ts), added by script only when WebGPU works */
+.bg-shader {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1;
+  pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+}
+.bg-shader.is-on { opacity: 1; }
+
 /* top bar (brand, menu, theme) and footer */
 .strip {
   border-bottom: 1px solid var(--rule);
@@ -117,6 +147,9 @@ header.strip {
 }
 .theme-toggle:hover { border-color: var(--text); }
 :root:not(.js) .theme-toggle { display: none; }
+.toggles { display: flex; flex-wrap: wrap; gap: .5rem; }
+[data-motion-toggle][aria-pressed="true"] [data-off],
+[data-motion-toggle][aria-pressed="false"] [data-on] { display: none; }
 .theme-toggle [data-when] { display: none; }
 :root:not([data-theme="dark"]) .theme-toggle [data-when="light"] { display: inline; }
 :root[data-theme="dark"] .theme-toggle [data-when="dark"] { display: inline; }
@@ -200,14 +233,18 @@ header.strip {
 .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.15em; background: var(--accent); margin-left: .2em; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* Reduced motion, unless the visitor turned animation back on here. */
 @media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
-  html { scroll-behavior: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  :root:not([data-motion="on"]) { scroll-behavior: auto; }
+  :root:not([data-motion="on"]) .cursor { animation: none; }
+  :root:not([data-motion="on"]) .bg-shader { transition: none; }
+  :root:not([data-motion="on"])::view-transition-group(*),
+  :root:not([data-motion="on"])::view-transition-old(*),
+  :root:not([data-motion="on"])::view-transition-new(*) { animation: none !important; }
 }
 
 @media print {
-  .strip, .theme-toggle, .skip { display: none; }
+  .strip, .theme-toggle, .skip, .bg-shader { display: none; }
   body { background: #fff; color: #000; }
 }
 
