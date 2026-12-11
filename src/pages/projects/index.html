@@ -81,13 +81,14 @@
     <article class="entry" aria-labelledby="p-pa">
       <h2 id="p-pa">Pause</h2>
       <p class="tags">public repo · 2026</p>
-      <p class="prose">A Windows desktop app that tracks the workday and makes you take breaks. The break screen covers every monitor, on top of every app, which a browser extension can't do.</p>
+      <p class="prose">A Windows desktop app that tracks the workday and makes you take breaks. The break screen covers every monitor, on top of every app, which a browser extension can't do. Version 2 rewrites it from Electron to Go with Wails: the web UI stays the same and the installer drops from 123 MB to 8 MB.</p>
       <ul>
         <li>Break budget for the day, with prayer times from the Aladhan API</li>
-        <li>Local history in SQLite</li>
+        <li>Local history in SQLite, with Excel and CSV export and folder sync between machines</li>
         <li>Auto-updates from GitHub Releases, with the changelog shown before restart</li>
+        <li>Migration from the Electron version keeps all data, and restores the old app if the new one doesn't start</li>
       </ul>
-      <p class="tags">electron · typescript · sqlite</p>
+      <p class="tags">go · wails · webview2 · sqlite · nsis</p>
       <p class="links"><a href="https://github.com/DevHolako/pause-desktop">source</a></p>
     </article>
 

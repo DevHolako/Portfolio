@@ -18,7 +18,7 @@ This is the personal site of Marouane Rguibi, also known as holako (GitHub: DevH
 
 - [KokoLink-Linux](https://github.com/DevHolako/KokoLink-Linux): system-wide offline text-to-speech for Linux on the Kokoro-82M model (Python, PyQt)
 - [kcal-log](https://github.com/DevHolako/kcal-log): calorie and nutrition tracker, web and mobile (Laravel, React, Expo)
-- [Pause](https://github.com/DevHolako/pause-desktop): desktop break timer with prayer times and auto-updates (Electron, TypeScript)
+- [Pause](https://github.com/DevHolako/pause-desktop): desktop break timer with prayer times and auto-updates (Go, Wails; rewritten from Electron)
 - [WP Full Reset](https://github.com/DevHolako/WP-Full-Reset): WordPress reset and snapshot plugin (PHP)
 
 ## Profiles
