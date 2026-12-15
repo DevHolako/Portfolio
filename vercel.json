@@ -5,6 +5,19 @@
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "holako.dev"
+        }
+      ],
+      "destination": "https://www.holako.dev/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
